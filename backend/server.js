@@ -4,6 +4,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
+const compression = require('compression');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -16,6 +17,7 @@ connectDB();
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(compression()); // Compress responses
 
 // Security middleware
 app.use(helmet());
@@ -42,11 +44,18 @@ app.use('/api', limiter);
 
 // API Routes
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/auth/advanced', require('./routes/advancedAuth'));
 app.use('/api/services', require('./routes/services'));
 app.use('/api/transactions', require('./routes/transactions'));
 app.use('/api/reports', require('./routes/reports'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/settings', require('./routes/settings'));
+app.use('/api/customers', require('./routes/customers'));
+app.use('/api/audit-logs', require('./routes/auditLogs'));
+app.use('/api/inventory', require('./routes/inventory'));
+app.use('/api/invoices', require('./routes/invoices'));
+app.use('/api/expenses', require('./routes/expenses'));
+app.use('/api/refunds', require('./routes/refunds'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

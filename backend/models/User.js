@@ -48,7 +48,36 @@ const UserSchema = new mongoose.Schema({
   },
   lastLogin: {
     type: Date
-  }
+  },
+  twoFactorEnabled: {
+    type: Boolean,
+    default: false
+  },
+  twoFactorMethod: {
+    type: String,
+    enum: ['email', 'authenticator', 'sms'],
+    default: 'email'
+  },
+  emailVerified: {
+    type: Boolean,
+    default: false
+  },
+  emailVerificationToken: String,
+  rememberMeToken: String,
+  sessionTokens: [
+    {
+      token: String,
+      createdAt: { type: Date, default: Date.now },
+      expiresAt: Date,
+      deviceInfo: String
+    }
+  ],
+  loginAttempts: {
+    type: Number,
+    default: 0
+  },
+  lockUntil: Date,
+  passwordChangedAt: Date
 }, {
   timestamps: true
 });

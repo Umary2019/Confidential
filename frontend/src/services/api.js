@@ -101,4 +101,88 @@ export const settingsAPI = {
   update: (data) => api.put('/settings', data),
 };
 
+// Advanced Auth API
+export const advancedAuthAPI = {
+  forgotPassword: (email) => api.post('/auth/advanced/forgot-password', { email }),
+  resetPassword: (token, newPassword, confirmPassword) => 
+    api.post('/auth/advanced/reset-password', { token, newPassword, confirmPassword }),
+  setup2FA: (method) => api.post('/auth/advanced/2fa/setup', { method }),
+  verify2FASetup: (code, method) => api.post('/auth/advanced/2fa/verify-setup', { code, method }),
+  send2FACode: (email) => api.post('/auth/advanced/2fa/send-code', { email }),
+  verify2FACode: (email, code) => api.post('/auth/advanced/2fa/verify-code', { email, code }),
+  disable2FA: () => api.post('/auth/advanced/2fa/disable'),
+  rememberMe: () => api.post('/auth/advanced/remember-me'),
+};
+
+// Customers API
+export const customersAPI = {
+  getAll: (params) => api.get('/customers', { params }),
+  getOne: (id) => api.get(`/customers/${id}`),
+  create: (data) => api.post('/customers', data),
+  update: (id, data) => api.put(`/customers/${id}`, data),
+  delete: (id) => api.delete(`/customers/${id}`),
+  getStats: () => api.get('/customers/stats/overview'),
+  updateLoyalty: (id, points, operation = 'add') => 
+    api.put(`/customers/${id}/loyalty`, { points, operation }),
+};
+
+// Inventory API
+export const inventoryAPI = {
+  getAll: (params) => api.get('/inventory', { params }),
+  getOne: (id) => api.get(`/inventory/${id}`),
+  create: (data) => api.post('/inventory', data),
+  update: (id, data) => api.put(`/inventory/${id}`, data),
+  delete: (id) => api.delete(`/inventory/${id}`),
+  adjustStock: (id, quantity, reason) => 
+    api.put(`/inventory/${id}/adjust-stock`, { quantity, reason }),
+  getLowStock: () => api.get('/inventory/low-stock'),
+};
+
+// Invoices API
+export const invoicesAPI = {
+  getAll: (params) => api.get('/invoices', { params }),
+  getOne: (id) => api.get(`/invoices/${id}`),
+  create: (data) => api.post('/invoices', data),
+  update: (id, data) => api.put(`/invoices/${id}`, data),
+  send: (id) => api.post(`/invoices/${id}/send`),
+  markPaid: (id, paymentMethod) => api.post(`/invoices/${id}/mark-paid`, { paymentMethod }),
+  delete: (id) => api.delete(`/invoices/${id}`),
+  getStats: () => api.get('/invoices/stats/overview'),
+};
+
+// Expenses API
+export const expensesAPI = {
+  getAll: (params) => api.get('/expenses', { params }),
+  getOne: (id) => api.get(`/expenses/${id}`),
+  create: (data) => api.post('/expenses', data),
+  update: (id, data) => api.put(`/expenses/${id}`, data),
+  approve: (id, approvalNotes) => api.put(`/expenses/${id}/approve`, { approvalNotes }),
+  reject: (id, approvalNotes) => api.put(`/expenses/${id}/reject`, { approvalNotes }),
+  delete: (id) => api.delete(`/expenses/${id}`),
+  getStats: () => api.get('/expenses/stats/overview'),
+};
+
+// Refunds API
+export const refundsAPI = {
+  getAll: (params) => api.get('/refunds', { params }),
+  getOne: (id) => api.get(`/refunds/${id}`),
+  create: (data) => api.post('/refunds', data),
+  approve: (id) => api.put(`/refunds/${id}/approve`),
+  process: (id) => api.put(`/refunds/${id}/process`),
+  reject: (id, rejectionReason) => api.put(`/refunds/${id}/reject`, { rejectionReason }),
+  delete: (id) => api.delete(`/refunds/${id}`),
+};
+
+// Audit Logs API
+export const auditLogsAPI = {
+  getAll: (params) => api.get('/audit-logs', { params }),
+  getOne: (id) => api.get(`/audit-logs/${id}`),
+  getUserActivity: (userId, params) => api.get(`/audit-logs/user/${userId}`, { params }),
+  getSummary: (params) => api.get('/audit-logs/summary/overview', { params }),
+  exportCSV: (params) => api.get('/audit-logs/export/csv', { 
+    params, 
+    responseType: 'blob' 
+  }),
+};
+
 export default api;
