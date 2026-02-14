@@ -106,30 +106,6 @@ const Login = () => {
             </div>
           </form>
 
-          <div className="mt-6">
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300" />
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">Demo Credentials</span>
-              </div>
-            </div>
-
-            <div className="mt-4 space-y-2 text-sm text-gray-600">
-              <div className="bg-gray-50 p-3 rounded">
-                <p className="font-semibold">Admin:</p>
-                <p>Email: admin@businesscenter.com</p>
-                <p>Password: admin123</p>
-              </div>
-              <div className="bg-gray-50 p-3 rounded">
-                <p className="font-semibold">Staff:</p>
-                <p>Email: staff@businesscenter.com</p>
-                <p>Password: staff123</p>
-              </div>
-            </div>
-          </div>
-
           <div className="mt-6 text-center">
             <Link to="/" className="text-sm text-primary-600 hover:text-primary-500">
               ← Back to homepage
